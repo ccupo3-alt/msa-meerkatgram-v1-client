@@ -11,10 +11,13 @@ node_modules
 dist
 dist-ssr
 *.local
+.env
 
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
+!.vscode/launch.json
+# !는 not연산자 vs코드의 모든 파일을 제외하지만 그 중에 익스텐션과 런치는 빼고 제외해라
 .idea
 .DS_Store
 *.suo
