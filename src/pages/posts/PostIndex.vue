@@ -1,11 +1,23 @@
 <script setup>
-import { onBeforeMount } from 'vue';
+import { onBeforeMount, ref } from 'vue';
 import { RouterLink } from 'vue-router';
 import myAxios from '../../api/myAxios';
 
+const posts = ref([]);
+const nextPage = ref(0);
+const hasNext = ref(true);
+
 const getPagenation = async () => {
   try {
-    const response = await myAxios.get('/api/posts');
+    const params = {
+      page: nextPage.value,
+    };
+
+    const response = await myAxios.get('/api/posts', {params});
+    // post.value = response.data.payload.posts; // 더보기를 누르면 게시글이 더 나오는 게 아니라 새로운 게시글 목록으로 갱신되는 오류 발생
+    posts.value.push(...response.data.payload.posts);
+    nextPage.value = response.data.payload.page + 1;
+    hasNext.value = response.data.payload.hasNext;
     console.log(response);
   } catch (error) {
     console.error(error);
@@ -19,21 +31,17 @@ onBeforeMount(getPagenation);
 <template>
   <main class="page">
     <div class="post-grid">
-      <RouterLink class="post-thumb" to="/posts/1">
-        <img src="" alt="">
+      <div v-for="post in posts" :key="post.id">
+        <RouterLink class="post-thumb" :to="`/posts/${post.id}`"> 
+          <!-- 고정값이 아닌 동적으로 변하는 부분 앞에는 :(콜론)을 붙여야 함 -->
+        <img :src="post.image" :alt="post.id">
       </RouterLink>
-      <RouterLink class="post-thumb" to="/posts/2">
-        <img src="" alt="">
-      </RouterLink>
-      <RouterLink class="post-thumb" to="/posts/3">
-        <img src="" alt="">
-      </RouterLink>
-      <RouterLink class="post-thumb" to="/posts/4">
-        <img src="" alt="">
-      </RouterLink>
+      </div>
     </div>
     <div class="more">
-      <button class="btn btn-outline">더 보기</button>
+      <!-- v-if 왜 이렇게 되는지 복습 필요 -->
+      <button v-if="hasNext" class="btn btn-outline" 
+      @click="getPagenation()">더 보기</button>
     </div>
   </main>
 </template>
