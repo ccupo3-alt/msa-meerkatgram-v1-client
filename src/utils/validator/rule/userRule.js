@@ -38,3 +38,49 @@ export const password = (val) => {
 
   return '';
 }
+
+/**
+ * 비밀번호 확인 유효성 검사
+ * @param {String} password 
+ * @param {String} confirmPassword 
+ * @returns {String} 통과 시 빈 문자열(''), 실패 시 에러 메세지 반환
+ */
+export const confirmPassword = (password, confirmPassword) => {
+  if(!confirmPassword) {
+    return '비밀번호 확인은 필수입니다.'
+  }
+
+  return password === confirmPassword ? '' : '비밀번호가 일치하지 않습니다.'
+}
+
+/**
+ * 닉네임 유효성 검사
+ * @param {String} val 검증할 문자열
+ * @returns {String} 통과 시 빈 문자열(''), 실패 시 에러 메세지 반환
+ */
+export const nickname = (val) => {
+  const regex = /^[0-9a-zA-Z가-힣_]{1,20}$/;
+
+  if(!val) {
+    return '닉네임은 필수입니다.';
+  
+  }
+
+  if(!regex.test(val)) {
+    return '닉네임은 영어 대소문자, 한글, 숫자, _, 20자 이하로 입력해주세요.'
+  }
+
+  return '';
+}
+
+/**
+ * 프로필 유효성 검사
+ * @param {File} val 
+ * @returns {String} 통과 시 빈 문자열(''), 실패 시 에러 메세지 반환
+ */
+export const profile = (val) => {
+  if(!val) {
+    return '프로필은 필수입니다.';
+  }
+  return '';
+}
